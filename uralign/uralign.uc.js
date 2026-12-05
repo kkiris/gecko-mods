@@ -22,9 +22,15 @@
         }
 
         let animationFrame;
+        let transitionResetTimer;
 
-        function updateAlignment() {
+        function updateAlignment(instant = false) {
             cancelAnimationFrame(animationFrame);
+
+            if (instant) {
+                clearTimeout(transitionResetTimer);
+                input.classList.add("no-transition");
+            }
 
             animationFrame = requestAnimationFrame(() => {
                 const style = getComputedStyle(input);
@@ -49,6 +55,14 @@
                     "--uralign-center-indent",
                     `${indent}px`
                 );
+
+                if (instant) {
+                    input.getBoundingClientRect();
+
+                    transitionResetTimer = setTimeout(() => {
+                        input.classList.remove("no-transition");
+                    }, 100);
+                }
             });
         }
 
@@ -61,31 +75,40 @@
         input.addEventListener("blur", updateAlignment);
 
         // window resizes
-        window.addEventListener("resize", updateAlignment);
+        const onResize = () => updateAlignment(true);
+
+        window.addEventListener("resize", onResize);
 
         // tab switches
         const tabContainer = browser?.tabContainer;
 
+        const onTabSelect = () => updateAlignment(true);
+
         tabContainer?.addEventListener(
             "TabSelect",
-            updateAlignment
+            onTabSelect
         );
 
         // nav changes
         const progressListener = {
             onLocationChange() {
-                updateAlignment();
+                updateAlignment(true);
             }
         };
 
         browser?.addTabsProgressListener(progressListener);
 
         // URL bar resizes
-        const resizeObserver = new ResizeObserver(updateAlignment);
+        const resizeObserver = new ResizeObserver(() => {
+            updateAlignment(true);
+        });
+
         resizeObserver.observe(input);
 
         // placeholder changes
-        const mutationObserver = new MutationObserver(updateAlignment);
+        const mutationObserver = new MutationObserver(() => {
+            updateAlignment(true);
+        });
 
         mutationObserver.observe(input, {
             attributes: true,
@@ -93,19 +116,22 @@
         });
 
 
-        updateAlignment();
+        updateAlignment(true);
 
         window.addEventListener("unload", () => {
             cancelAnimationFrame(animationFrame);
+            clearTimeout(transitionResetTimer);
+
+            input.classList.remove("no-transition");
 
             resizeObserver.disconnect();
             mutationObserver.disconnect();
 
-            window.removeEventListener("resize", updateAlignment);
+            window.removeEventListener("resize", onResize);
 
             tabContainer?.removeEventListener(
                 "TabSelect",
-                updateAlignment
+                onTabSelect
             );
 
             browser?.removeTabsProgressListener(progressListener);
