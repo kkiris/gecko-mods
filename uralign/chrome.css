@@ -5,9 +5,7 @@
 /* center text using indent from JS */
 #urlbar-input {
     text-align: left !important;
-
     text-indent: var(--uralign-center-indent, 0px) !important;
-
     transition: text-indent 180ms ease !important;
 }
 

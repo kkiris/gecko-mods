@@ -3,7 +3,7 @@
 	"name": "URaLign",
 	"description": "Aligns URL bar text to center unless hovered/focused.",
 	"scripts": {
-		"uralign.uc.js": {
+		"uralign/uralign.uc.js": {
 			"include": ["chrome://browser/content/browser.xhtml"]
 		}
 	},
@@ -11,7 +11,7 @@
 		"chrome": "chrome.css"
 	},
 	"author": "kkiris",
-	"version": "0.0.1",
+	"version": "0.0.5",
 	"tags": ["urlbar"],
 	"createdAt": "2026-12-05",
 	"updatedAt": "2026-12-05",
