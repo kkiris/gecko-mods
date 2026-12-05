@@ -1,0 +1,24 @@
+#urlbar-input-container {
+    justify-content: center !important;
+}
+
+/* center text using indent from JS */
+#urlbar-input {
+    text-align: left !important;
+
+    text-indent: var(--uralign-center-indent, 0px) !important;
+
+    transition: text-indent 180ms ease !important;
+}
+
+#urlbar:hover #urlbar-input,
+#urlbar:focus-within #urlbar-input {
+    text-indent: 0px !important;
+}
+
+/* reduced-motion pref */
+@media (prefers-reduced-motion: reduce) {
+    #urlbar-input {
+        transition: none !important;
+    }
+}
