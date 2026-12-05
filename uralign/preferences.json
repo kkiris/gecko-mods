@@ -1,0 +1,9 @@
+[
+	{
+		"property": "uc.uralign.duration",
+		"label": "Animation Duration",
+		"type": "string",
+		"defaultValue": "150ms",
+		"placeholder": "e.g. 150ms"
+	}
+]
